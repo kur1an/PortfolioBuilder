@@ -17,7 +17,7 @@ export function ProjectsSection({ onViewAllProjects }: ProjectsProps) {
   const queryClient = useQueryClient();
   const [userId] = useState(() => `user-${Date.now()}`); // Simple user ID for demo
 
-  const { data: projects = [], isLoading } = useQuery({
+  const { data: projects = [], isLoading } = useQuery<Project[]>({
     queryKey: ['/api/projects'],
   });
 
@@ -68,16 +68,34 @@ export function ProjectsSection({ onViewAllProjects }: ProjectsProps) {
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             Featured <span className="bg-gradient-to-r from-purple-500 to-blue-500 bg-clip-text text-transparent">Projects</span>
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 mb-6">Some of my recent work</p>
-          <div className="flex items-center justify-center space-x-4">
-            <div className="bg-gradient-to-r from-purple-500 to-blue-500 rounded-full px-6 py-2">
-              <span className="text-white font-semibold">Total Projects: {projects.length}</span>
+          <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">Some of my recent work</p>
+          
+          {/* Stylish Project Counter */}
+          <div className="flex flex-col items-center mb-8">
+            <div className="relative group">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-500 via-blue-500 to-teal-500 rounded-2xl blur-xl opacity-30 group-hover:opacity-50 transition-opacity duration-500"></div>
+              <div className="relative bg-white/10 dark:bg-white/5 backdrop-blur-md border border-white/20 dark:border-white/10 rounded-2xl px-8 py-6 group-hover:scale-105 transition-transform duration-300">
+                <div className="flex items-center space-x-4">
+                  <div className="text-6xl font-black bg-gradient-to-r from-purple-500 to-blue-500 bg-clip-text text-transparent">
+                    {projects.length}
+                  </div>
+                  <div className="text-left">
+                    <div className="text-lg font-bold text-gray-800 dark:text-white">Total Projects</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">Built with passion</div>
+                  </div>
+                </div>
+              </div>
             </div>
+            
             <Button
               onClick={onViewAllProjects}
-              variant="outline"
-              className="bg-white/10 dark:bg-white/5 backdrop-blur-sm border-gray-300 dark:border-gray-600 hover:bg-white/20 dark:hover:bg-white/10"
+              className="mt-6 bg-gradient-to-r from-purple-500 to-blue-500 text-white hover:shadow-2xl hover:shadow-purple-500/25 transition-all duration-300 hover:scale-105"
+              size="lg"
             >
+              <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
               View All Projects
             </Button>
           </div>
