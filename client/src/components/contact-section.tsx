@@ -66,9 +66,13 @@ export function ContactSection() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Get In <span className="bg-gradient-to-r from-purple-500 to-blue-500 bg-clip-text text-transparent">Touch</span>
+            Let's <span className="bg-gradient-to-r from-purple-500 to-blue-500 bg-clip-text text-transparent">Work Together</span>
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400">Send me a message and let's discuss your project</p>
+          <p className="text-xl text-gray-600 dark:text-gray-400 mb-4">Ready to bring measurable impact to your team</p>
+          <div className="inline-flex items-center bg-gradient-to-r from-green-500/20 to-blue-500/20 backdrop-blur-sm border border-green-500/30 rounded-full px-6 py-2">
+            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse mr-2"></div>
+            <span className="text-green-400 font-semibold">Available for Immediate Start</span>
+          </div>
         </div>
         
         <Card className="bg-white dark:bg-dark-700 shadow-2xl">
